@@ -1,6 +1,8 @@
 import json
 import os
 
+monthly_budget=500
+
 FILE_NAME = "expenses.json"
 
 if os.path.exists(FILE_NAME):
@@ -37,10 +39,24 @@ while True:
         for expense in expenses:
             print(f"{expense['item']} | "
               f"{expense['category']} | "
-              f"${expense['amount']}"
-)
-            
+              f"${expense['amount']}")
+            total += expense["amount"]
+
         print(f"Total: ${total}")
+        if total>monthly_budget:
+                    print("WARNING: Budget exceeded!")    
+                
+        food_total = 0
+
+        for expense in expenses:
+         if expense["category"].lower() in ["food", "grocery", "groceries"]:
+            food_total += expense["amount"]
+
+        if total > 0:
+
+         percent = (food_total / total ) * 100
+
+         print(f"You spent " f"{percent:.1f}% "f"of your budget on food.")
 
     elif choice == "3":
         break

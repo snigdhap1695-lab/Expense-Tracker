@@ -3,5 +3,10 @@
         "item": "pizza",
         "amount": 15.0,
         "category": "food"
+    },
+    {
+        "item": "monthly grocery",
+        "amount": 480.0,
+        "category": "480"
     }
 ]
